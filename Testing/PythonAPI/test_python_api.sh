@@ -2,28 +2,28 @@
 # Demonstrates that the SimVascular Python API (the `sv` package) is importable.
 #
 # Usage:
-#   test_python_api.sh [SIMWIP_ROOT] [BUILD_DIR]
+#   test_python_api.sh [SVCORE_ROOT] [BUILD_DIR]
 #
-#   SIMWIP_ROOT  Directory containing the SuperBuild dependency install trees
+#   SVCORE_ROOT  Directory containing the SuperBuild dependency install trees
 #                (OpenCASCADE-install, VTK-install, ITK-install, GDCM-install,
 #                HDF5-install, MMG-install, tinyxml2-install, VMTK-install,
 #                and on Windows FreeType-install).
-#                Defaults to $SIMWIP_ROOT env var, or ../../simwip relative to
-#                this repo checkout.
+#                Defaults to $SVCORE_ROOT env var, or ../svcore-build
+#                relative to this repo checkout.
 #   BUILD_DIR    The SimVascular-build directory containing the built `sv`
 #                Python package.
-#                Defaults to $SIMWIP_ROOT/SuperBuild/SimVascular-build.
+#                Defaults to $SVCORE_ROOT/SuperBuild/SimVascular-build.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
-SIMWIP_ROOT="${1:-${SIMWIP_ROOT:-${REPO_ROOT}/../simwip}}"
+SVCORE_ROOT="${1:-${SVCORE_ROOT:-${REPO_ROOT}/../svcore-build}}"
 # Normalize to this shell's native path form (e.g. under MSYS/Git-Bash on
 # Windows, a "D:/..."-style argument won't be translated when later used to
 # build PATH for a native child process, but "/d/..." will).
-SIMWIP_ROOT="$(cd "${SIMWIP_ROOT}" && pwd)"
-BUILD_DIR="${2:-${SIMWIP_ROOT}/SuperBuild/SimVascular-build}"
+SVCORE_ROOT="$(cd "${SVCORE_ROOT}" && pwd)"
+BUILD_DIR="${2:-${SVCORE_ROOT}/SuperBuild/SimVascular-build}"
 BUILD_DIR="$(cd "${BUILD_DIR}" && pwd)"
 
 # Layout differs by platform: on Unix, Python installs the package under
@@ -51,23 +51,23 @@ fi
 # platform (e.g. FreeType-install is Windows-only, bin/Release is a
 # Visual Studio multi-config artifact) -- only existing ones are used below.
 RUNTIME_DIRS=(
-    "${SIMWIP_ROOT}/OpenCASCADE-install/lib"
-    "${SIMWIP_ROOT}/OpenCASCADE-install/bin"
-    "${SIMWIP_ROOT}/VTK-install/lib"
-    "${SIMWIP_ROOT}/VTK-install/bin"
-    "${SIMWIP_ROOT}/ITK-install/lib"
-    "${SIMWIP_ROOT}/ITK-install/bin"
-    "${SIMWIP_ROOT}/GDCM-install/lib"
-    "${SIMWIP_ROOT}/GDCM-install/bin"
-    "${SIMWIP_ROOT}/HDF5-install/lib"
-    "${SIMWIP_ROOT}/HDF5-install/bin"
-    "${SIMWIP_ROOT}/MMG-install/lib"
-    "${SIMWIP_ROOT}/MMG-install/bin"
-    "${SIMWIP_ROOT}/tinyxml2-install/lib"
-    "${SIMWIP_ROOT}/tinyxml2-install/bin"
-    "${SIMWIP_ROOT}/VMTK-install/lib"
-    "${SIMWIP_ROOT}/VMTK-install/bin"
-    "${SIMWIP_ROOT}/FreeType-install/bin"
+    "${SVCORE_ROOT}/OpenCASCADE-install/lib"
+    "${SVCORE_ROOT}/OpenCASCADE-install/bin"
+    "${SVCORE_ROOT}/VTK-install/lib"
+    "${SVCORE_ROOT}/VTK-install/bin"
+    "${SVCORE_ROOT}/ITK-install/lib"
+    "${SVCORE_ROOT}/ITK-install/bin"
+    "${SVCORE_ROOT}/GDCM-install/lib"
+    "${SVCORE_ROOT}/GDCM-install/bin"
+    "${SVCORE_ROOT}/HDF5-install/lib"
+    "${SVCORE_ROOT}/HDF5-install/bin"
+    "${SVCORE_ROOT}/MMG-install/lib"
+    "${SVCORE_ROOT}/MMG-install/bin"
+    "${SVCORE_ROOT}/tinyxml2-install/lib"
+    "${SVCORE_ROOT}/tinyxml2-install/bin"
+    "${SVCORE_ROOT}/VMTK-install/lib"
+    "${SVCORE_ROOT}/VMTK-install/bin"
+    "${SVCORE_ROOT}/FreeType-install/bin"
     "${BUILD_DIR}/lib"
     "${BUILD_DIR}/bin"
     "${BUILD_DIR}/bin/Release"

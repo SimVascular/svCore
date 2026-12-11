@@ -27,9 +27,9 @@ the whole process — configuring and building it builds every dependency
 followed by SimVascular itself.
 
 ```bash
-cmake -S . -B ../simwip -DQt6_DIR=/path/to/Qt6/lib/cmake/Qt6
+cmake -S . -B ../svcore-build -DQt6_DIR=/path/to/Qt6/lib/cmake/Qt6
 
-cmake --build ../simwip --parallel
+cmake --build ../svcore-build --parallel
 ```
 
 `Qt6_DIR` points at the `lib/cmake/Qt6` directory of your Qt6 install; its
@@ -76,13 +76,13 @@ exposes its expected submodules (`geometry`, `imaging`, `meshing`,
 Testing/PythonAPI/test_python_api.sh
 ```
 
-By default it assumes the superbuild install trees live in `../simwip`
+By default it assumes the superbuild install trees live in `../svcore-build`
 relative to this repo checkout and the build lives in
-`../simwip/SuperBuild/SimVascular-build`. Override either with positional
+`../svcore-build/SuperBuild/SimVascular-build`. Override either with positional
 arguments if your layout differs:
 
 ```bash
-Testing/PythonAPI/test_python_api.sh <SIMWIP_ROOT> [BUILD_DIR]
+Testing/PythonAPI/test_python_api.sh <SVCORE_ROOT> [BUILD_DIR]
 ```
 
 ## Linting

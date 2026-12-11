@@ -1,4 +1,4 @@
-# SimVascularWIP
+# svCore
 
 ## Requirements
 
